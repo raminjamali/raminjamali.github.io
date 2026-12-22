@@ -1,5 +1,90 @@
 <!DOCTYPE html>
 <html lang="en-US">
+<style>
+    /* =========================================
+       Responsive Masonry Gallery
+       ========================================= */
+
+    .tab-content.gallery {
+        --gallery-columns: 3;
+        --gallery-gap: 25px;
+    }
+
+    /* Main masonry container */
+    .tab-content.gallery .ml-auto.mr-auto {
+        column-count: var(--gallery-columns);
+        column-gap: var(--gallery-gap);
+        width: 100%;
+    }
+
+    /* Remove Bootstrap nested row and column restrictions */
+    .tab-content.gallery .ml-auto.mr-auto .row,
+    .tab-content.gallery .ml-auto.mr-auto [class*="col-"] {
+        display: contents;
+    }
+
+    /* Image boxes */
+    .tab-content.gallery .cc-porfolio-image {
+        display: inline-block;
+        width: 100%;
+        margin: 0 0 var(--gallery-gap) 0;
+        break-inside: avoid;
+        -webkit-column-break-inside: avoid;
+        vertical-align: top;
+    }
+
+    /* Figure */
+    .tab-content.gallery .cc-porfolio-image figure {
+        width: 100%;
+        margin: 0;
+    }
+
+    /* Images */
+    .tab-content.gallery .cc-porfolio-image img {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        margin: 0;
+    }
+
+    /* Medium screens */
+    @media (max-width: 992px) {
+        .tab-content.gallery {
+            --gallery-columns: 2;
+            --gallery-gap: 14px;
+        }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 576px) {
+        .tab-content.gallery {
+            --gallery-columns: 1;
+            --gallery-gap: 12px;
+        }
+    }
+</style>
+
+<style>
+    /* Keep Travel images side by side */
+    .tab-content.gallery #travel .ml-auto.mr-auto {
+        column-count: unset !important;
+        column-gap: normal !important;
+    }
+
+    .tab-content.gallery #travel .row {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .tab-content.gallery #travel .row > .col-md-6 {
+        display: block !important;
+        width: auto !important;
+        max-width: none !important;
+        flex: none !important;
+    }
+</style>
 
 <head>
     <meta charset="UTF-8">
@@ -950,6 +1035,22 @@
                     <div class="col-12">
                         <div class="h5 "><strong>Publications-Proceedings-International & National:</strong></div>
                         <ul class="list-group pubs">
+                                                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <div class="flex-column">
+                                    <h4>
+                                        Optical characterization of airborne particulate matter using dynamic speckle pattern analysis and hyperspectral imaging
+                                    </h4>
+                                    <p>
+                                        E. Nozaripak, <strong>R. Jamali</strong>, M. Jafari, and A. Bayat
+                                    </p>
+                                    <span>
+                                        Oral presentation, 3rd International Congress on Cancer Prevention, Zanjan, Iran, November 10–12
+                                    </span>
+                                </div>
+                                <div>
+                                    <h6>2026</h6>
+                                </div>
+                            </li>
                             <li class="list-group-item d-flex justify-content-between align-items-center">
                                 <div class="flex-column">
                                     <h4>Dynamic speckle pattern analysis of pitting corrosion</h4>
@@ -1120,339 +1221,399 @@
                         </div>
                     </div>
                 </div>
-                <div class="tab-content gallery mt-5">
+                  <div class="tab-content gallery mt-5">
+
+                    <!-- Research Gallery -->
                     <div class="tab-pane active" id="pic-research">
                         <div class="ml-auto mr-auto">
+
+                            <!-- First Four Images: 2 x 2 Layout -->
                             <div class="row">
+
+                                <!-- OPN Image 3 -->
                                 <div class="col-md-6">
-                                    <div class="row">
-    <div class="col-md-6">
-        <div class="cc-porfolio-image img-raised" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-            <a href="#pic-research">
-                <figure class="cc-effect">
-                    <img src="images/Front Cover.jpg" class="img-fluid" />
-                </figure>
-            </a>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="cc-porfolio-image img-raised" data-aos="fade-up" data-aos-anchor-placement="top-bottom">
-            <a href="#pic-research">
-                <figure class="cc-effect">
-                    <img src="images/OPN-image.jpg" class="img-fluid" />
-                </figure>
-            </a>
-        </div>
-    </div>
-</div>
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#pic-research">
+                                            <figure class="cc-effect">
+                                                <img src="images/OPN-image3.png" class="img-fluid"
+                                                    alt="OPN Image 3" />
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- OPN Image 2 -->
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#pic-research">
+                                            <figure class="cc-effect">
+                                                <img src="images/OPN-image2.png" class="img-fluid"
+                                                    alt="OPN Image 2" />
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- Front Cover -->
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#pic-research">
+                                            <figure class="cc-effect">
+                                                <img src="images/Front Cover.jpg" class="img-fluid" />
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <!-- OPN Image -->
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#pic-research">
+                                            <figure class="cc-effect">
+                                                <img src="images/OPN-image.jpg" class="img-fluid" />
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Other Research Images -->
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#pic-research">
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-1.jpg" />
+                                            </figure>
+                                        </a>
+                                    </div>
 
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-1.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
-                                            </figure>
-                                        </a>
-                                    </div>
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-2.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">AAAA <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-2.jpg" />
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
                                 <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-3.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-3.jpg" />
                                             </figure>
                                         </a>
                                     </div>
+
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-4.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-4.jpg" />
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
                                 <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-5.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-5.jpg" />
                                             </figure>
                                         </a>
                                     </div>
+
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-6.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-6.jpg" />
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
                                 <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-7.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-7.jpg" />
                                             </figure>
                                         </a>
                                     </div>
+
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#pic-research">
-                                            <figure class="cc-effect"><img src="images/lab-research-8.jpg" />
-                                                <!-- <figcaption>
-                                                        <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                    </figcaption> -->
+                                            <figure class="cc-effect">
+                                                <img src="images/lab-research-8.jpg" />
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>
+
+
+                    <!-- Presentation Gallery -->
                     <div class="tab-pane" id="presentation" role="tabpanel">
                         <div class="ml-auto mr-auto">
                             <div class="row">
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Defence 1.jpg" alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Defence 2.jpg" alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Defence 3.jpg" alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Defence 4.jpg" alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Presentation 1.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May
-                                                        2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Presentation 2.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May
-                                                        2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Presentation 3.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May
-                                                        2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/PhD day_Poster.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Day in IASBS <br>12 June 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Presentation 4.png"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Optica Imaging Congress (Online),  Boston, Massachusetts United States, USA <br>14-17 August 2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Best PhD.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">The Best Ph.D. Award Annual Student-Researcher <br> 4 December
-                                                        2023</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Presentation 5.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Optics Group Seminars, IASBS <br>21 February 2024</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Phd Defence01.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Defense, IASBS <br>22 September, 2025</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
-                                    </div>
-                                </div>
-                                    <div class="col-md-6">
-                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
-                                        data-aos-anchor-placement="top-bottom">
-                                        <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Phd Defence02.jpg"
-                                                    alt="Image" />
-                                                <figcaption>
-                                                    <div class="h4">Ph.D. Defense, IASBS <br>22 September, 2025</div>
-                                                </figcaption>
-                                            </figure>
-                                        </a>
 
-                               </div>
-                        </div> 
-                                    <div class="col-md-6">
+                                <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#presentation">
-                                            <figure class="cc-effect"><img src="images/Phd Defence03.jpg"
-                                                    alt="Image" />
+                                            <figure class="cc-effect">
+                                                <img src="images/Defence 1.jpg" alt="Image" />
                                                 <figcaption>
-                                                    <div class="h4">Ph.D. Defense, IASBS <br>22 September, 2025</div>
+                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
                                                 </figcaption>
                                             </figure>
                                         </a>
+                                    </div>
 
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Defence 2.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
 
-                         </div>
-                        </div>
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Defence 3.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Defence 4.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Proposal Defense <br> 14 June 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Presentation 1.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Presentation 2.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Presentation 3.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Presentation in the NanoQIQO (Armenia) <br> 19 May 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/PhD day_Poster.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Day in IASBS <br> 12 June 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Presentation 4.png" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Optica Imaging Congress (Online), Boston, Massachusetts, United States, USA <br> 14–17 August 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Best PhD.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">The Best Ph.D. Award Annual Student-Researcher <br> 4 December 2023</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Presentation 5.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Optics Group Seminars, IASBS <br> 21 February 2024</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Phd Defence01.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Defense, IASBS <br> 22 September, 2025</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Phd Defence02.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Defense, IASBS <br> 22 September, 2025</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="cc-porfolio-image img-raised" data-aos="fade-up"
+                                        data-aos-anchor-placement="top-bottom">
+                                        <a href="#presentation">
+                                            <figure class="cc-effect">
+                                                <img src="images/Phd Defence03.jpg" alt="Image" />
+                                                <figcaption>
+                                                    <div class="h4">Ph.D. Defense, IASBS <br> 22 September, 2025</div>
+                                                </figcaption>
+                                            </figure>
+                                        </a>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>
+
+
+                    <!-- Travel Gallery -->
                     <div class="tab-pane" id="travel" role="tabpanel">
                         <div class="ml-auto mr-auto">
                             <div class="row">
+
+                                <!-- Travel Image 1 -->
                                 <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#travel">
-                                            <figure class="cc-effect"><img src="images/Travel 1.jpg" alt="Image" />
+                                            <figure class="cc-effect">
+                                                <img src="images/Travel 1.jpg" class="img-fluid" alt="Travel Image 1" />
                                                 <figcaption>
-                                                    <div class="h4">The Roof of the Russian-Armenian University <br>18
-                                                        May 2023</div>
+                                                    <div class="h4">
+                                                        The Roof of the Russian-Armenian University
+                                                        <br>18 May 2023
+                                                    </div>
                                                 </figcaption>
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
+                                <!-- Travel Image 2 -->
                                 <div class="col-md-6">
                                     <div class="cc-porfolio-image img-raised" data-aos="fade-up"
                                         data-aos-anchor-placement="top-bottom">
                                         <a href="#travel">
-                                            <figure class="cc-effect"><img src="images/Travel 2.jpg" alt="Image" />
+                                            <figure class="cc-effect">
+                                                <img src="images/Travel 2.jpg" class="img-fluid" alt="Travel Image 2" />
                                                 <figcaption>
-                                                    <div class="h4">Yerevan Road to Iran <br>21 May 2023</div>
+                                                    <div class="h4">
+                                                        Yerevan Road to Iran
+                                                        <br>21 May 2023
+                                                    </div>
                                                 </figcaption>
                                             </figure>
                                         </a>
                                     </div>
                                 </div>
+
                             </div>
                         </div>
                     </div>
+
                 </div>
-            </div>
-        </div>
         <div class="section" id="videos">
             <div class="container">
                 <div class="h4 text-center mb-4 title">Videos from Researches</div>
@@ -1610,6 +1771,40 @@
     </div>
     <h5>Speckle pattern evolution of a bacterial suspension under high-intensity speckle field exposure</h5>
 </div>
+                    <!-- New Research Videos -->
+
+                    <!-- Video 20-OL1 - Visualization 01 -->
+                    <div class="col-4">
+                        <div class="ratio ratio-1x1">
+                            <video controls preload="metadata">
+                                <source src="videos/20-OL1_Visualizations 01.mp4#t=0.1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <h5>PS microspheres without speckle optical field, with tracking trajectories</h5>
+                    </div>
+
+                    <!-- Video 20-OL1 - Visualization 03 -->
+                    <div class="col-4">
+                        <div class="ratio ratio-1x1">
+                            <video controls preload="metadata">
+                                <source src="videos/20-OL1_Visualizations 03.mp4#t=0.1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <h5>PS microspheres with speckle optical field, with tracking trajectories</h5>
+                    </div>
+
+                    <!-- Video 20-OL1 - Visualization 04 -->
+                    <div class="col-4">
+                        <div class="ratio ratio-1x1">
+                            <video controls preload="metadata">
+                                <source src="videos/20-OL1_Visualizations 04.mp4#t=0.1" type="video/mp4">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div>
+                        <h5>LP vesicles with speckle optical field, with tracking trajectories</h5>
+                    </div>
 </div>
 
         <div class="section" id="contact">
